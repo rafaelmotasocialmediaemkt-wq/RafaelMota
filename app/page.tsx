@@ -72,7 +72,7 @@ export default function Home(){
   <div className="mr-topline"><span className="mr-pulse"/> ESTRATÉGIA, CONTEÚDO E TECNOLOGIA <i/> MOTA RAFA • 2026</div>
   <header className="mr-header mr-wrap">
    <Link href="/" className="mr-brand"><Image src="/motarafa-logo.webp" alt="MotaRafa — Estratégia & Conteúdo" width={230} height={66} priority/></Link>
-   <nav className={menu?"mr-nav is-open":"mr-nav"}>{["sobre","solucoes","projetos","ecossistema","suporte"].map(x=><a key={x} href={"#"+x} onClick={()=>setMenu(false)}>{x==="solucoes"?"Soluções":x[0].toUpperCase()+x.slice(1)}</a>)}</nav>
+   <nav className={menu?"mr-nav is-open":"mr-nav"}>{["sobre","solucoes","projetos","resultados","ecossistema","suporte"].map(x=><a key={x} href={"#"+x} onClick={()=>setMenu(false)}>{x==="solucoes"?"Soluções":x==="resultados"?"Resultados":x[0].toUpperCase()+x.slice(1)}</a>)}</nav>
    <a className="mr-header-cta" href="#contato">Solicitar diagnóstico <ArrowUpRight size={15}/></a>
    <button className="mr-menu" onClick={()=>setMenu(!menu)} aria-label="Abrir menu">{menu?<X/>:<Menu/>}</button>
   </header>
