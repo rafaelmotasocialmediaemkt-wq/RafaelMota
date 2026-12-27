@@ -15,9 +15,9 @@ export async function POST(request:Request){
   const apiKey=process.env.MACHTKIN_API_KEY,apiUrl=process.env.MACHTKIN_API_URL||"https://machtkin.lovable.app/api/public/v1/leads";
   if(!apiKey)return NextResponse.json({ok:true,sync:"pending",message:"Solicitação registrada. Sincronização interna pendente."},{status:202});
   const payload={name:lead.name,company:lead.business,phone:lead.phone,email:lead.email,source:"Site MotaRafa",form:"Diagnóstico MotaRafa",status:"Novo contato",answers:{instagram:lead.instagram,service:lead.service,goal:lead.goal,details:lead.details},source_url:lead.source_url,consent_at:lead.consent_at};
-  const pushed=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json","x-api-key":apiKey,"Idempotency-Key":key},body:JSON.stringify(payload),cache:"no-store"});
+  const pushed=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json","x-api-key":apiKey,"Authorization":"Bearer "+apiKey,"Idempotency-Key":key},body:JSON.stringify(payload),cache:"no-store"});
   if(!pushed.ok){console.error("Machtkin sync failed",pushed.status);return NextResponse.json({ok:true,sync:"pending",message:"Solicitação registrada. Sincronização interna pendente."},{status:202});}
-  const service=process.env.SUPABASE_SERVICE_ROLE_KEY;if(service)await fetch(url+"/rest/v1/site_leads?idempotency_key=eq."+key,{method:"PATCH",headers:{apikey:service,Authorization:"Bearer "+service,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({sync_status:"delivered"})});
+  await fetch(url+"/functions/v1/motarafa-admin",{method:"POST",headers:{apikey:anon,Authorization:"Bearer "+anon,"Content-Type":"application/json"},body:JSON.stringify({action:"markSynced",idempotency_key:key,proof:apiKey}),cache:"no-store"});
   return NextResponse.json({ok:true,sync:"delivered"},{status:201});
  }catch(e){console.error(e);return NextResponse.json({error:"Solicitação inválida."},{status:400});}
 }
