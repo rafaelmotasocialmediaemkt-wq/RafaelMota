@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-import Link from "next/link";
+import Image from "next/image";import Link from "next/link";
 import {ArrowLeft,LogOut,RefreshCw,ShieldCheck,Users,MessageSquare,CheckCircle2,Clock3,AlertCircle} from "lucide-react";
 type Lead={id:string;name:string;business:string;email:string;phone:string;service:string;goal:string;details:string;status:string;qualification_status:string;sync_status:string;created_at:string};
 type Ticket={id:string;name:string;email:string;subject:string;category:string;message:string;status:string;admin_reply?:string;created_at:string};
