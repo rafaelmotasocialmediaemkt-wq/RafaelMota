@@ -44,7 +44,9 @@ export default function Home(){
   lastVideoTime.current=now;
   if(watchRef.current>=60){setUnlocked(true);}
  }
- function videoPlay(){if(videoRef.current)lastVideoTime.current=videoRef.current.currentTime;setVideoPlaying(true);}\n function toggleVideo(){const v=videoRef.current;if(!v)return;if(v.paused){v.play().catch(()=>{});}else v.pause();}\n function seekVideo(value:number){const v=videoRef.current;if(v&&Number.isFinite(value)){v.currentTime=value;setVideoProgress(value);lastVideoTime.current=value;}}
+ function videoPlay(){if(videoRef.current)lastVideoTime.current=videoRef.current.currentTime;setVideoPlaying(true);}
+ function toggleVideo(){const v=videoRef.current;if(!v)return;if(v.paused){v.play().catch(()=>{});}else v.pause();}
+ function seekVideo(value:number){const v=videoRef.current;if(v&&Number.isFinite(value)){v.currentTime=value;setVideoProgress(value);lastVideoTime.current=value;}}
  async function saveStep(nextStep:number,complete=false){
   if(!leadKey){setError("Aguarde um instante e tente novamente.");return false;}
   setSaving(true);setError("");
