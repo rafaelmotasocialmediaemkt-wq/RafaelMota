@@ -27,7 +27,7 @@ export default function Home(){
  const [form,setForm]=useState(empty);
  const [step,setStep]=useState(0),[leadKey,setLeadKey]=useState("");
  const [saving,setSaving]=useState(false),[sent,setSent]=useState(false),[error,setError]=useState("");
- const [watched,setWatched]=useState(0),[unlocked,setUnlocked]=useState(false);
+ const [watched,setWatched]=useState(0),[unlocked,setUnlocked]=useState(false),[videoProgress,setVideoProgress]=useState(0),[videoDuration,setVideoDuration]=useState(0),[videoPlaying,setVideoPlaying]=useState(false);
  const videoRef=useRef<HTMLVideoElement>(null),lastVideoTime=useRef(0),watchRef=useRef(0);
  const set=(key:keyof typeof empty,value:string|boolean)=>setForm(old=>({...old,[key]:value}));
  useEffect(()=>{
@@ -39,12 +39,12 @@ export default function Home(){
  useEffect(()=>{localStorage.setItem("motarafa_lead_draft",JSON.stringify({form,step}));},[form,step]);
  function trackVideo(){
   const v=videoRef.current;if(!v||v.paused||v.seeking)return;
-  const now=v.currentTime,delta=now-lastVideoTime.current;
+  const now=v.currentTime,delta=now-lastVideoTime.current;setVideoProgress(now);
   if(delta>0&&delta<=1.5){watchRef.current=Math.min(60,watchRef.current+delta);setWatched(Math.floor(watchRef.current));}
   lastVideoTime.current=now;
   if(watchRef.current>=60){setUnlocked(true);}
  }
- function videoPlay(){if(videoRef.current)lastVideoTime.current=videoRef.current.currentTime;}
+ function videoPlay(){if(videoRef.current)lastVideoTime.current=videoRef.current.currentTime;setVideoPlaying(true);}\n function toggleVideo(){const v=videoRef.current;if(!v)return;if(v.paused){v.play().catch(()=>{});}else v.pause();}\n function seekVideo(value:number){const v=videoRef.current;if(v&&Number.isFinite(value)){v.currentTime=value;setVideoProgress(value);lastVideoTime.current=value;}}
  async function saveStep(nextStep:number,complete=false){
   if(!leadKey){setError("Aguarde um instante e tente novamente.");return false;}
   setSaving(true);setError("");
@@ -88,7 +88,7 @@ export default function Home(){
   <section id="vsl" className="mr-vsl">
    <div className="mr-wrap">
     <div className="mr-vsl-head"><div><div className="mr-kicker">01 — CONHEÇA A MOTARAFA</div><h2>Antes de falar do seu negócio,<br/><em>conheça nossa visão.</em></h2><p>Uma apresentação sobre visão, método e soluções da MotaRafa.</p></div><div className="mr-vsl-tag"><span className="mr-pulse"/> APRESENTAÇÃO INSTITUCIONAL</div></div>
-    <div className="mr-video-frame"><video ref={videoRef} className="mr-video" controls playsInline preload="metadata" poster="/motarafa-vsl-poster.webp" onTimeUpdate={trackVideo} onSeeking={()=>{if(videoRef.current)lastVideoTime.current=videoRef.current.currentTime;}} onPlay={videoPlay} onPause={()=>{if(videoRef.current)lastVideoTime.current=videoRef.current.currentTime;}}><source src="/vsl-motarafa.mp4" type="video/mp4"/>Seu navegador não suporta a reprodução de vídeo.</video><div className="mr-video-progress"><div className="mr-progress-meta"><span>PROGRESSO DA APRESENTAÇÃO</span><b>{Math.min(100,Math.round(watched/60*100))}%</b></div><div className="mr-progress-track"><span style={{width:Math.min(100,watched/60*100)+"%"}}/></div><small>{unlocked?"Apresentação assistida — formulário liberado.":"Assista a pelo menos 1 minuto para liberar o diagnóstico."}</small></div></div>
+    <div className="mr-video-frame"><video ref={videoRef} className="mr-video" playsInline preload="metadata" poster="/motarafa-vsl-poster.webp" onLoadedMetadata={()=>setVideoDuration(videoRef.current?.duration||0)} onTimeUpdate={trackVideo} onSeeking={()=>{if(videoRef.current){lastVideoTime.current=videoRef.current.currentTime;setVideoProgress(videoRef.current.currentTime);}}} onPlay={videoPlay} onPause={()=>{setVideoPlaying(false);if(videoRef.current)lastVideoTime.current=videoRef.current.currentTime;}}><source src="/vsl-motarafa.mp4" type="video/mp4"/>Seu navegador não suporta a reprodução de vídeo.</video><div className="mr-video-controls"><button onClick={toggleVideo} aria-label={videoPlaying?"Pausar apresentação":"Reproduzir apresentação"}>{videoPlaying?"Pausar":"Reproduzir"} <Play size={14}/></button><input aria-label="Progresso da apresentação" type="range" min="0" max={videoDuration||1} step="0.1" value={Math.min(videoProgress,videoDuration||0)} onChange={e=>seekVideo(Number(e.target.value))} style={{"--mr-video-fill":(videoDuration?videoProgress/videoDuration*100:0)+"%"} as React.CSSProperties}/></div><div className="mr-video-progress"><div className="mr-progress-meta"><span>PROGRESSO DA APRESENTAÇÃO</span><b>{videoDuration?Math.round(videoProgress/videoDuration*100):0}%</b></div><div className="mr-progress-track"><span style={{width:(videoDuration?videoProgress/videoDuration*100:0)+"%"}}/></div><small>{unlocked?"1 minuto assistido — formulário liberado.":"Assista a pelo menos 1 minuto para liberar o diagnóstico."}</small></div></div>
    </div>
   </section>
 
