@@ -101,3 +101,23 @@
 .mr-package .mr-button{margin-top:auto;justify-content:center}
 .mr-package-note{margin:19px 0 0;color:#8399b5;font-size:9px;line-height:1.7}
 @media(max-width:760px){.mr-package-grid{grid-template-columns:1fr}.mr-package{min-height:0}.mr-package-desc{min-height:0}.mr-package h3{margin-top:20px}}
+
+/* Pacotes 2027 — detalhamento de escopo */
+.mr-package-grid-detailed{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.mr-package-detail{min-height:0;padding:25px 22px}
+.mr-package-detail .mr-package-desc{min-height:0;margin-bottom:3px}
+.mr-package-problem{padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:4px 0 19px}
+.mr-package-problem>b,.mr-package-subtitle,.mr-package-format>b,.mr-package-audience>b{font-size:11px;color:#eaf3ff}
+.mr-package-problem p,.mr-package-format p,.mr-package-audience p{font-size:9px;line-height:1.8;color:#a8b9ce;margin:9px 0 0}
+.mr-package-problem .mr-package-solution{color:#dceaff}
+.mr-package-deliverables{margin-bottom:20px}
+.mr-deliverable-list{margin-top:12px;border-top:1px solid var(--line)}
+.mr-deliverable{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid rgba(196,216,244,.09);align-items:flex-start}
+.mr-deliverable-number{font-size:8px;color:#63aaff;letter-spacing:.5px;padding-top:2px;min-width:18px}
+.mr-deliverable>span:last-child{display:flex;flex-direction:column;gap:4px}
+.mr-deliverable b{font-size:9px;color:#edf5ff;line-height:1.5}
+.mr-deliverable small{font-size:8px;color:#91a8c3;line-height:1.6}
+.mr-package-format,.mr-package-audience{padding:14px 0;border-top:1px solid var(--line)}
+.mr-package-detail>.mr-button{margin-top:20px;justify-content:center}
+.mr-package-note{max-width:850px}
+@media(max-width:900px){.mr-package-grid-detailed{grid-template-columns:1fr}.mr-package-detail{padding:24px}.mr-package-detail .mr-package-desc{max-width:700px}}
