@@ -84,7 +84,13 @@ export default function Home(){
     <div className="mr-actions"><a className="mr-button primary" href="#vsl">Conheça a MotaRafa <ArrowRight size={16}/></a><a className="mr-button secondary" href="#projetos">Explorar projetos <ArrowUpRight size={16}/></a></div>
     <div className="mr-hero-proof"><Zap size={17}/><span><b>Aprender. Aplicar. Evoluir.</b><small>Uma jornada construída com estratégia e prática.</small></span></div>
    </div>
-   <div className="mr-hero-art" aria-hidden="true"><div className="mr-orbit orbit-a"/><div className="mr-orbit orbit-b"/><div className="mr-glass-card"><small>VISÃO ESTRATÉGICA / 001</small><strong>MR<span>.</span></strong><i>ESTRATÉGIA & CONTEÚDO</i><div className="mr-card-line"/></div><div className="mr-float f-one">DIREÇÃO <small>Clareza antes da ação</small></div><div className="mr-float f-two">MOVIMENTO <small>Ideias que saem do papel</small></div></div>
+   <div className="mr-hero-art" aria-hidden="true">
+    <div className="mr-orbit orbit-a"/><div className="mr-orbit orbit-b"/>
+    <img className="mr-hero-watermark" src="https://img.recraft.ai/iV9Hv8YoYdhICeN-syhsIczEa-dkPQeWamPAhvTX5Ys/raw:1/plain/abs://prod/images/edaa1993-410e-4722-817b-99f069175217" alt="" />
+    <div className="mr-portrait-stage"><img className="mr-portrait-cutout" src="https://img.recraft.ai/MqSdSIeozdUrZk3iI2sQGkvCNrRPqxdfe3uAvePrZb0/raw:1/plain/abs://prod/images/57908a90-af72-4c2b-919b-2319fcd72566" alt="" /></div>
+    <div className="mr-float f-one"><img src="https://img.recraft.ai/zIg1oB0f9XhFwiEbCuypbhF5EuRD5i4i2Pue1uFt7uA/raw:1/plain/abs://prod/images/95a3b1b1-fc55-4623-9ea2-174e15603601" alt="" /><span>DIREÇÃO<small>Clareza antes da ação</small></span></div>
+    <div className="mr-float f-two"><img src="https://img.recraft.ai/zIg1oB0f9XhFwiEbCuypbhF5EuRD5i4i2Pue1uFt7uA/raw:1/plain/abs://prod/images/95a3b1b1-fc55-4623-9ea2-174e15603601" alt="" /><span>MOVIMENTO<small>Ideias que saem do papel</small></span></div>
+   </div>
    <a className="mr-scroll" href="#vsl">DESLIZE PARA CONHECER ↓</a>
   </section>
 
