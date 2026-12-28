@@ -57,6 +57,11 @@ export default function Home(){
    <div className="mr-wrap">
     <div className="mr-vsl-head"><div><div className="mr-kicker">01 — CONHEÇA A MOTARAFA</div><h2>Antes de falar do seu negócio,<br/><em>conheça nossa visão.</em></h2><p>Uma apresentação sobre visão, método e soluções da MotaRafa.</p></div><div className="mr-vsl-tag"><span className="mr-pulse"/> APRESENTAÇÃO INSTITUCIONAL</div></div>
     <div className="mr-video-frame"><video ref={videoRef} className="mr-video" playsInline preload="metadata" onLoadedMetadata={()=>setVideoDuration(videoRef.current?.duration||0)} onTimeUpdate={trackVideo} onSeeking={()=>{if(videoRef.current){lastVideoTime.current=videoRef.current.currentTime;setVideoProgress(videoRef.current.currentTime);}}} onPlay={videoPlay} onPause={()=>{setVideoPlaying(false);if(videoRef.current)lastVideoTime.current=videoRef.current.currentTime;}}><source src="/vsl_1_final.mp4" type="video/mp4"/>Seu navegador não suporta a reprodução de vídeo.</video><div className="mr-video-controls"><button onClick={toggleVideo} aria-label={videoPlaying?"Pausar apresentação":"Reproduzir apresentação"}>{videoPlaying?"Pausar":"Reproduzir"} <Play size={14}/></button><input aria-label="Progresso da apresentação" type="range" min="0" max={videoDuration||1} step="0.1" value={Math.min(videoProgress,videoDuration||0)} onChange={e=>seekVideo(Number(e.target.value))} style={{"--mr-video-fill":(videoDuration?videoProgress/videoDuration*100:0)+"%"} as React.CSSProperties}/></div><div className="mr-video-progress"><div className="mr-progress-meta"><span>PROGRESSO DA APRESENTAÇÃO</span><b>{videoDuration?Math.round(videoProgress/videoDuration*100):0}%</b></div><div className="mr-progress-track"><span style={{width:(videoDuration?videoProgress/videoDuration*100:0)+"%"}}/></div><small>Conheça nossa apresentação e fale com nosso SDR pelo WhatsApp.</small></div></div>
+    <a className="mr-vsl-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">
+     <span className="mr-vsl-whatsapp-mark">↗</span>
+     <span><strong>FALAR AGORA PELO WHATSAPP</strong><small>Inicie sua conversa com nosso SDR de IA</small></span>
+     <ArrowUpRight className="mr-vsl-whatsapp-arrow" size={25}/>
+    </a>
    </div>
   </section>
 
