@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {useEffect,useRef,useState} from "react";
+import {useRef,useState} from "react";
 import {motarafaPackages} from "@/lib/packages";
-import {ArrowRight,ArrowUpRight,BarChart3,CheckCircle2,Clapperboard,Layers3,Menu,Play,ShieldCheck,Target,X,Zap,ChevronLeft,ChevronRight} from "lucide-react";
+import {ArrowRight,ArrowUpRight,BarChart3,Clapperboard,Layers3,Menu,Play,ShieldCheck,Target,X,Zap} from "lucide-react";
 
 const whatsappUrl="https://wa.me/5582993685144?text="+encodeURIComponent("Olá! Vim pelo site da MotaRafa e gostaria de conversar sobre as soluções para o meu negócio. Quero fazer uma avaliação inicial com o especialista.");
 const services=[
@@ -22,7 +22,7 @@ export default function Home(){
  const videoRef=useRef<HTMLVideoElement>(null),lastVideoTime=useRef(0);
  function trackVideo(){
   const v=videoRef.current;if(!v||v.paused||v.seeking)return;
-  const now=v.currentTime,delta=now-lastVideoTime.current;setVideoProgress(now);
+  const now=v.currentTime;setVideoProgress(now);
   lastVideoTime.current=now;
  }
  function videoPlay(){if(videoRef.current)lastVideoTime.current=videoRef.current.currentTime;setVideoPlaying(true);}
