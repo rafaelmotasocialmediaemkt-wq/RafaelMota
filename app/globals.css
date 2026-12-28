@@ -121,3 +121,10 @@
 .mr-package-detail>.mr-button{margin-top:20px;justify-content:center}
 .mr-package-note{max-width:850px}
 @media(max-width:900px){.mr-package-grid-detailed{grid-template-columns:1fr}.mr-package-detail{padding:24px}.mr-package-detail .mr-package-desc{max-width:700px}}
+
+/* Catálogo de produtos e checkouts */
+.product-card-category{font-size:8px;letter-spacing:1.2px;color:#76b8ff;text-transform:uppercase;margin-bottom:22px}
+.product-card-price{font-size:10px;color:#d5e4f5;margin:18px 0 20px;padding-top:14px;border-top:1px solid #29415e}
+.product-card .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:100%;min-height:42px}
+.product-disclaimer{font-size:9px;line-height:1.8;color:#8196ae;margin-top:20px;max-width:760px}
+@media(max-width:760px){.product-card-price{margin:14px 0 16px}.product-card .button{width:100%}}
