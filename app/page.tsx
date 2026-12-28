@@ -104,6 +104,7 @@ export default function Home(){
    <div className="mr-case-grid">
     <article className="mr-case">
      <div className="mr-case-top"><span>ESTUDO DE CASO 01</span><span>GUERREIRAS MD</span></div>
+     <div className="mr-case-image"><Image src="/guerreiras-case.webp" alt="Registro do case Guerreiras MD" fill sizes="(max-width: 760px) 100vw, 50vw" priority style={{objectFit:"cover"}}/></div>
      <h3>Alcance desde o primeiro dia.</h3>
      <p className="mr-case-period">Resultado do primeiro dia de postagens</p>
      <div className="mr-case-highlight"><b>2.361</b><span>visualizações</span></div>
@@ -117,6 +118,7 @@ export default function Home(){
     </article>
     <article className="mr-case">
      <div className="mr-case-top"><span>ESTUDO DE CASO 02</span><span>JÚNIOR IGREEN</span></div>
+     <div className="mr-case-image"><Image src="/junior-igreen-case.webp" alt="Registro do case Júnior iGreen" fill sizes="(max-width: 760px) 100vw, 50vw" style={{objectFit:"cover"}}/></div>
      <h3>Mais visibilidade para o perfil.</h3>
      <p className="mr-case-period">Painel de desempenho — período de 7 dias</p>
      <div className="mr-case-highlight"><b>1.208</b><span>visualizações</span></div>
