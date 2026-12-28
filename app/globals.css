@@ -128,3 +128,20 @@
 .product-card .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:100%;min-height:42px}
 .product-disclaimer{font-size:9px;line-height:1.8;color:#8196ae;margin-top:20px;max-width:760px}
 @media(max-width:760px){.product-card-price{margin:14px 0 16px}.product-card .button{width:100%}}
+
+/* Hero visual com identidade MotaRafa */
+.mr-hero-art{isolation:isolate;overflow:visible}
+.mr-hero-watermark{position:absolute;z-index:0;width:min(118%,620px);height:auto;object-fit:contain;opacity:.13;filter:drop-shadow(0 0 34px #4c83ff55);left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;animation:mrLogoDrift 12s ease-in-out infinite}
+.mr-portrait-stage{position:absolute;z-index:2;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.mr-portrait-cutout{width:min(100%,510px);height:112%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 22px 40px #0009);animation:mrPortraitEnter 1.15s cubic-bezier(.2,.75,.25,1) both,mrPortraitFloat 7s ease-in-out 1.2s infinite;transform-origin:50% 90%}
+.mr-hero-art .mr-orbit{z-index:1}
+.mr-hero-art .mr-float{z-index:3;display:flex;align-items:center;gap:10px;padding:10px 13px;backdrop-filter:blur(12px);border-radius:999px;min-width:170px}
+.mr-hero-art .mr-float img{width:36px;height:36px;flex:0 0 36px;border-radius:50%;object-fit:cover;border:1px solid #dceaff99;box-shadow:0 0 18px #4d8eff55}
+.mr-hero-art .mr-float span{display:block}
+.mr-hero-art .mr-float small{margin-top:4px}
+.mr-hero-art .f-one{right:-2%;top:13%;animation:mrFloat 6s ease-in-out infinite}
+.mr-hero-art .f-two{left:-3%;bottom:13%;animation:mrFloat 6.5s ease-in-out -1.5s infinite}
+@keyframes mrPortraitEnter{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mrPortraitFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-9px) rotate(.4deg)}}
+@keyframes mrLogoDrift{0%,100%{opacity:.10;transform:translate(-50%,-50%) scale(1)}50%{opacity:.17;transform:translate(-50%,-51%) scale(1.025)}}
+@media(max-width:680px){.mr-hero-watermark{width:112%;opacity:.11}.mr-portrait-cutout{width:min(112%,430px);height:108%}.mr-hero-art .mr-float{min-width:145px;padding:8px 10px;gap:7px}.mr-hero-art .mr-float img{width:29px;height:29px;flex-basis:29px}.mr-hero-art .f-one{right:-1%;top:7%}.mr-hero-art .f-two{left:-1%;bottom:7%}}
