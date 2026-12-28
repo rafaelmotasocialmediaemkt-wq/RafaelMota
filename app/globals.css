@@ -66,6 +66,7 @@
 .mr-case{position:relative;overflow:hidden;padding:clamp(22px,3vw,34px);border:1px solid rgba(104,164,220,.24);background:linear-gradient(145deg,rgba(16,43,70,.92),rgba(5,16,29,.98));box-shadow:0 22px 60px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06);transform-style:preserve-3d;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
 .mr-case:before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 90% 0%,rgba(40,135,235,.18),transparent 42%);pointer-events:none}
 .mr-case:hover{transform:translateY(-5px);border-color:rgba(74,159,255,.62);box-shadow:0 28px 70px rgba(0,0,0,.3),0 0 30px rgba(35,126,225,.1)}
+.mr-case-image{position:relative;width:100%;aspect-ratio:16/9;margin:18px 0 22px;overflow:hidden;border:1px solid rgba(137,184,225,.2);background:#071426}.mr-case-image img{object-fit:cover;object-position:center}
 .mr-case-top{position:relative;display:flex;justify-content:space-between;gap:12px;color:#8fbce8;font-size:9px;font-weight:800;letter-spacing:.14em}
 .mr-case h3{position:relative;margin:25px 0 7px;color:#f3f8ff;font-size:clamp(21px,2.2vw,29px);letter-spacing:-.04em}
 .mr-case-period{position:relative;margin:0;color:#9bb0c5;font-size:12px}
