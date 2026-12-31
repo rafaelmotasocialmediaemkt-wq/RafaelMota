@@ -272,3 +272,16 @@
  .mr-site .mr-vsl-whatsapp-arrow{width:17px}
 }
 @media(prefers-reduced-motion:reduce){.mr-site .mr-vsl-whatsapp,.mr-site .mr-project-photo img{animation:none!important;transition:none!important}}
+
+/* Mobile product catalog: horizontal swipe */
+@media(max-width:760px){
+ .product-grid{display:flex;overflow-x:auto;overflow-y:hidden;gap:13px;margin:30px -18px 28px 0;padding:3px 18px 16px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+ .product-grid>.product-card{flex:0 0 min(84vw,340px);scroll-snap-align:start}
+ .product-grid::-webkit-scrollbar{height:4px}
+ .product-grid::-webkit-scrollbar-thumb{background:#2f8cff;border-radius:10px}
+}
+.mr-site .mr-project-dommiguel{height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 50%,#42210c,#100e12 72%);color:#ffe000}
+.mr-site .mr-project-dommiguel:before{width:170px;height:170px;border:3px solid #ffe000;box-shadow:0 0 0 5px #101010,0 0 0 7px #e9d400}
+.mr-site .mr-project-dommiguel b{font-size:34px;letter-spacing:-1.5px;color:#ffdf00;text-shadow:2px 3px #d10b18;z-index:1}
+.mr-site .mr-project-dommiguel small,.mr-site .mr-project-dommiguel i{position:relative;z-index:1;color:#fff;font-size:8px;letter-spacing:1.5px;font-style:normal}
+.mr-site .mr-services .mr-service>a{display:none}
