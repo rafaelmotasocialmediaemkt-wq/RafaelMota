@@ -285,3 +285,33 @@
 .mr-site .mr-project-dommiguel b{font-size:34px;letter-spacing:-1.5px;color:#ffdf00;text-shadow:2px 3px #d10b18;z-index:1}
 .mr-site .mr-project-dommiguel small,.mr-site .mr-project-dommiguel i{position:relative;z-index:1;color:#fff;font-size:8px;letter-spacing:1.5px;font-style:normal}
 .mr-site .mr-services .mr-service>a{display:none}
+
+
+/* Transições entre seções: entrada suave conforme a rolagem */
+@keyframes mrSectionReveal{
+  from{opacity:0;transform:translateY(28px);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@supports (animation-timeline:view()){
+  .mr-site .mr-section,.mr-site .mr-ticker,.mr-site .mr-vsl-head,.mr-site .mr-video-frame,.mr-site .mr-vsl-whatsapp{
+    animation:mrSectionReveal .8s cubic-bezier(.2,.7,.2,1) both;
+    animation-timeline:view();
+    animation-range:entry 0% cover 24%;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .mr-site .mr-section,.mr-site .mr-ticker,.mr-site .mr-vsl-head,.mr-site .mr-video-frame,.mr-site .mr-vsl-whatsapp{animation:none!important}
+}
+/* O CTA de WhatsApp aparece somente abaixo da VSL, sem widget flutuante */
+.mr-site .mr-vsl-whatsapp{
+  position:relative;
+  right:auto;bottom:auto;
+  width:min(100%,760px);
+  min-height:88px;
+  margin:28px auto 8px;
+  border-radius:14px;
+  animation:none;
+}
+@media(max-width:760px){
+  .mr-site .mr-vsl-whatsapp{min-height:76px;margin:20px auto 4px}
+}
