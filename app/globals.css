@@ -315,3 +315,19 @@
 @media(max-width:760px){
   .mr-site .mr-vsl-whatsapp{min-height:76px;margin:20px auto 4px}
 }
+
+/* Campanha Comece 2027 — visual premium */
+.mr-campaign-hero-badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 15px;border:1px solid rgba(92,166,255,.55);border-radius:8px;background:linear-gradient(110deg,rgba(31,101,177,.28),rgba(10,31,54,.78));color:#9bcaff;font-weight:900;letter-spacing:.08em;font-size:20px;box-shadow:0 10px 35px rgba(16,91,169,.12)}
+.mr-campaign-hero-badge small{max-width:125px;font-size:8px;line-height:1.5;letter-spacing:.12em;color:#dcecff}
+.mr-campaign-price{margin:25px 0 20px;padding:17px 0 19px;border-top:1px solid rgba(196,216,244,.14);border-bottom:1px solid rgba(196,216,244,.14)}
+.mr-campaign-price>div{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.mr-campaign-off{padding:5px 8px;border-radius:4px;background:#174d7f;color:#b8dcff;font-size:9px;font-weight:900;letter-spacing:.08em}
+.mr-campaign-price del{color:#91a4ba;font-size:13px}
+.mr-campaign-price>strong{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;color:#f4f9ff;font-size:clamp(30px,3vw,39px);letter-spacing:-1.5px}
+.mr-campaign-price>strong small{font-size:10px;letter-spacing:0;color:#a9c5e2;font-weight:500}
+.mr-campaign-price>p{margin:9px 0 4px;color:#c1d0e2;font-size:10px}
+.mr-campaign-price>p b{color:#fff}
+.mr-campaign-price>small{color:#7fa6cb;font-size:9px}
+.mr-site .mr-package-grid-detailed{scrollbar-width:thin;scrollbar-color:#347fca transparent}
+.mr-site .mr-package-grid-detailed:after{content:"ARRASTE PARA VER OS OUTROS PACOTES  →";display:none}
+@media(max-width:760px){.mr-campaign-hero-badge{font-size:17px;gap:8px}.mr-campaign-hero-badge small{font-size:7px}.mr-site .mr-package-grid-detailed:after{display:block;flex:0 0 100%;color:#81a9d1;font-size:8px;letter-spacing:.12em;padding:2px 0 0}.mr-campaign-price>strong{font-size:32px}}
