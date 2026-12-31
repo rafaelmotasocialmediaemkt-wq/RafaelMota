@@ -242,3 +242,33 @@
  .mr-vsl-whatsapp small{font-size:10px;line-height:1.45}
  .mr-vsl-whatsapp-arrow{width:20px;margin-left:0}
 }
+
+/* UX polish: reveal, hover and reduced-motion aware transitions */
+.mr-site .mr-section,.mr-site .mr-case,.mr-site .mr-package{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.mr-site .mr-service:hover,.mr-site .mr-project:hover,.mr-site .mr-package:hover{transform:translateY(-4px);border-color:rgba(70,151,255,.55);box-shadow:0 18px 42px rgba(0,0,0,.2)}
+.mr-site .mr-project-photo{height:220px;position:relative;overflow:hidden;background:#10243c}
+.mr-site .mr-project-photo img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.mr-site .mr-project:hover .mr-project-photo img{transform:scale(1.045)}
+.mr-site .mr-project-copy>small{display:block;color:#79b8ff;font-size:8px;letter-spacing:1px;margin-bottom:9px}
+.mr-site .mr-vsl-whatsapp{position:fixed;z-index:80;right:22px;bottom:22px;width:auto;min-height:62px;margin:0;padding:12px 18px;gap:12px;border-radius:999px;justify-content:flex-start;box-shadow:0 12px 36px rgba(37,211,102,.32);animation:mrFloatCta 4s ease-in-out infinite}
+.mr-site .mr-vsl-whatsapp-mark{width:34px;height:34px;flex-basis:34px;font-size:20px}
+.mr-site .mr-vsl-whatsapp strong{font-size:11px}
+.mr-site .mr-vsl-whatsapp small{font-size:9px}
+@keyframes mrFloatCta{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:760px){
+ .mr-site .mr-wrap{width:calc(100% - 36px)}
+ .mr-site .mr-nav{gap:15px}
+ .mr-site .mr-package-grid-detailed,.mr-site .mr-product-grid{display:flex;overflow-x:auto;overflow-y:hidden;gap:13px;margin-right:-18px;padding:3px 18px 18px 0;scroll-snap-type:x mandatory;scroll-padding-left:0;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+ .mr-site .mr-package-grid-detailed>.mr-package{flex:0 0 min(84vw,350px);scroll-snap-align:start}
+ .mr-site .mr-package-grid-detailed::-webkit-scrollbar,.mr-product-grid::-webkit-scrollbar{height:4px}
+ .mr-site .mr-package-grid-detailed::-webkit-scrollbar-thumb,.mr-product-grid::-webkit-scrollbar-thumb{background:#2f8cff;border-radius:10px}
+ .mr-site .mr-projects-active{display:flex;overflow-x:auto;gap:13px;margin-right:-18px;padding:0 18px 16px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+ .mr-site .mr-projects-active>.mr-project{flex:0 0 84vw;scroll-snap-align:start}
+ .mr-site .mr-project-photo{height:190px}
+ .mr-site .mr-vsl-whatsapp{right:12px;bottom:12px;min-height:54px;padding:9px 13px;gap:9px}
+ .mr-site .mr-vsl-whatsapp-mark{width:30px;height:30px;flex-basis:30px}
+ .mr-site .mr-vsl-whatsapp strong{font-size:10px}
+ .mr-site .mr-vsl-whatsapp small{font-size:8px}
+ .mr-site .mr-vsl-whatsapp-arrow{width:17px}
+}
+@media(prefers-reduced-motion:reduce){.mr-site .mr-vsl-whatsapp,.mr-site .mr-project-photo img{animation:none!important;transition:none!important}}
